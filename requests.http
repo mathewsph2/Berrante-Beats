@@ -1,0 +1,4 @@
+@baseUrl = http://localhost:45678
+
+### Lista todas as músicas
+GET {{baseUrl}}/songs
