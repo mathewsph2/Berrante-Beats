@@ -1,0 +1,17 @@
+# Dependências: baixadas pelo npm install, nunca vão para o git
+node_modules/
+
+# Variáveis de ambiente: senhas e chaves (Tópicos 08 e 09)
+.env
+
+# Banco SQLite gerado ao rodar a API (Tópico 07)
+db/*.db
+*.sqlite
+
+# Logs do npm
+npm-debug.log*
+
+# Arquivos do sistema e do editor
+.DS_Store
+Thumbs.db
+.vscode/
