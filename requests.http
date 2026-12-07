@@ -2,3 +2,14 @@
 
 ### Lista todas as músicas
 GET {{baseUrl}}/songs
+
+
+
+### Busca uma música pelo id
+GET {{baseUrl}}/songs/1
+
+### Id inexistente → 404
+GET {{baseUrl}}/songs/999
+
+### Id inválido → 400
+GET {{baseUrl}}/songs/abc
