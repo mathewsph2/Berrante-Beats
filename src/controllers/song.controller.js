@@ -32,3 +32,21 @@ export const create = (req, res) => {
 
   res.sendStatus(200);
 };
+
+
+
+
+export const remove = (req, res) => {
+  const { id } = req.params;
+  const index = songs.findIndex((song) => song.id === id);
+
+  if (index === -1) {
+    res.statusCode = 404;
+    res.json({ message: "Song not found" });
+  } else {
+    songs.splice(index, 1);
+    res.sendStatus(200);
+  }
+};
+
+
