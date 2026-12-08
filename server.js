@@ -1,9 +1,11 @@
 import express from "express";
-import songRoutes from "./src/routes/song.routes.js"; 
+import cors from "cors";
+import songRoutes from "./src/routes/song.routes.js";
 
 const app = express();
 
 app.use(express.json());
+app.use(cors());
 app.use("/songs", songRoutes); 
 
 app.listen(45678, () => {
