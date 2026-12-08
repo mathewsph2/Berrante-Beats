@@ -17,3 +17,18 @@ export const findOne = (req, res) => {
   }
 };
 
+
+
+export const create = (req, res) => {
+  const { id, title, artists, albumId, favorite } = req.body;
+
+  songs.push({
+    id,
+    title,
+    artists,
+    albumId,
+    favorite
+  });
+
+  res.sendStatus(200);
+};
