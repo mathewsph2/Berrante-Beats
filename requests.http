@@ -13,3 +13,64 @@ GET {{baseUrl}}/songs/999
 
 ### Id inválido → 400
 GET {{baseUrl}}/songs/abc
+
+
+
+
+### Cadastra uma música
+POST {{baseUrl}}/songs
+Content-Type: application/json
+
+{
+  "id": 4,
+  "title": "Música de teste",
+  "artists": ["Artista Teste"],
+  "albumId": null,
+  "favorite": false
+}
+
+
+
+### Remove uma música
+DELETE {{baseUrl}}/songs/1
+
+### Remove inexistente → 404
+DELETE {{baseUrl}}/songs/999
+
+### Id inválido → 400 (validateId)
+DELETE {{baseUrl}}/songs/abc
+
+
+
+
+### Atualiza só o favorito
+PUT {{baseUrl}}/songs/2
+Content-Type: application/json
+
+{
+  "favorite": true
+}
+
+### Tira a música do álbum (albumId null)
+PUT {{baseUrl}}/songs/2
+Content-Type: application/json
+
+{
+  "albumId": null
+}
+
+### Atualiza inexistente → 404
+PUT {{baseUrl}}/songs/999
+Content-Type: application/json
+
+{
+  "favorite": true
+}
+
+### Id inválido → 400
+PUT {{baseUrl}}/songs/abc
+Content-Type: application/json
+
+{
+  "favorite": true
+}
