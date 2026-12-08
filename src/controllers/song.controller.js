@@ -50,3 +50,33 @@ export const remove = (req, res) => {
 };
 
 
+
+
+export const update = (req, res) => {
+  const { id } = req.params;
+  const song = songs.find((song) => song.id === id);
+
+  if (!song) {
+    res.statusCode = 404;
+    res.json({ message: "Song not found" });
+  } else {
+    const { title, artists, albumId, favorite } = req.body;
+
+    if (title !== undefined) {
+      song.title = title;
+    }
+    if (artists !== undefined) {
+      song.artists = artists;
+    }
+    if (albumId !== undefined) {
+      song.albumId = albumId;
+    }
+    if (favorite !== undefined) {
+      song.favorite = favorite;
+    }
+
+    res.sendStatus(200);
+  }
+};
+
+
