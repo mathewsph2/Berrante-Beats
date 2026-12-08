@@ -28,3 +28,14 @@ Content-Type: application/json
   "albumId": null,
   "favorite": false
 }
+
+
+
+### Remove uma música
+DELETE {{baseUrl}}/songs/1
+
+### Remove inexistente → 404
+DELETE {{baseUrl}}/songs/999
+
+### Id inválido → 400 (validateId)
+DELETE {{baseUrl}}/songs/abc
