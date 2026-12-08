@@ -13,3 +13,18 @@ GET {{baseUrl}}/songs/999
 
 ### Id inválido → 400
 GET {{baseUrl}}/songs/abc
+
+
+
+
+### Cadastra uma música
+POST {{baseUrl}}/songs
+Content-Type: application/json
+
+{
+  "id": 4,
+  "title": "Música de teste",
+  "artists": ["Artista Teste"],
+  "albumId": null,
+  "favorite": false
+}
