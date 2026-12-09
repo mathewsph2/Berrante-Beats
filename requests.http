@@ -142,3 +142,8 @@ DELETE {{baseUrl}}/albums/2
 
 ### Só as favoritas
 GET {{baseUrl}}/songs/favorites
+
+
+
+### ⚠️ Remove TODAS as músicas
+DELETE {{baseUrl}}/songs

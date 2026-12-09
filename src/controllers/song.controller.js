@@ -134,3 +134,18 @@ export const findAllFavorites = (req, res) => {
 };
 
 
+
+
+export const removeAll = (req, res) => {
+  Song.destroy({ where: {} })
+    .then((nums) => {
+      res.status(200).json({ message: `${nums} músicas foram removidas.` });
+    })
+    .catch((err) => {
+      res.status(500).json({
+        message: err.message || "Erro ao remover todas as músicas."
+      });
+    });
+};
+
+
