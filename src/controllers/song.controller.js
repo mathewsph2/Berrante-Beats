@@ -72,17 +72,21 @@ export const create = (req, res) => {
 
 export const remove = (req, res) => {
   const { id } = req.params;
-  const index = songs.findIndex((song) => song.id === id);
 
-  if (index === -1) {
-    res.statusCode = 404;
-    res.json({ message: "Song not found" });
-  } else {
-    songs.splice(index, 1);
-    res.sendStatus(200);
-  }
+  Song.destroy({ where: { id } })
+    .then((num) => {
+      if (num === 1) {
+        res.sendStatus(200);
+      } else {
+        res.status(404).json({ message: "Song not found" });
+      }
+    })
+    .catch((err) => {
+      res.status(500).json({
+        message: "Erro ao remover a música com id=" + id
+      });
+    });
 };
-
 
 
 
