@@ -1,14 +1,20 @@
 import express from "express";
 import cors from "cors";
+import db from "./src/models/index.js";
 import songRoutes from "./src/routes/song.routes.js";
-import albumRoutes from "./src/routes/album.routes.js"; // novo
+import albumRoutes from "./src/routes/album.routes.js";
 
 const app = express();
 
 app.use(express.json());
 app.use(cors());
+
+db.sequelize.sync().then(() => {
+  console.log("Banco de dados sincronizado.");
+});
+
 app.use("/songs", songRoutes);
-app.use("/albums", albumRoutes); // novo
+app.use("/albums", albumRoutes);
 
 app.listen(45678, () => {
   console.log(`Aplicação rodando na porta 45678`);
