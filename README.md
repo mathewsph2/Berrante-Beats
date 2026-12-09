@@ -63,3 +63,32 @@ npm start
 ```
 
 A API sobe em `http://localhost:45678`.
+
+
+---
+
+
+## 📡 Endpoints — v0.1.0
+
+Base: `http://localhost:45678`. Os dados ficam em memória e voltam ao original quando
+o servidor reinicia.
+
+### Músicas — `/songs`
+| Método | URL | Corpo | Respostas |
+|---|---|---|---|
+| GET | `/songs` | — | 200 |
+| GET | `/songs/:id` | — | 200 · 400 id inválido · 404 |
+| POST | `/songs` | `{ id, title, artists, albumId, favorite }` | 200 |
+| PUT | `/songs/:id` | qualquer campo, exceto `id` | 200 · 400 · 404 |
+| DELETE | `/songs/:id` | — | 200 · 400 · 404 |
+
+### Álbuns — `/albums`
+| Método | URL | Corpo | Respostas |
+|---|---|---|---|
+| GET | `/albums` | — | 200 |
+| GET | `/albums/:id` | — | 200 · 400 id inválido · 404 |
+| POST | `/albums` | `{ id, name, artists, year }` | 200 |
+| PUT | `/albums/:id` | qualquer campo, exceto `id` | 200 · 400 · 404 |
+| DELETE | `/albums/:id` | — | 200 · 400 · 404 |
+
+Exemplos prontos de cada requisição estão em `requests.http` (extensão REST Client).
