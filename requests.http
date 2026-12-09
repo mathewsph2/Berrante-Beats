@@ -5,6 +5,14 @@ GET {{baseUrl}}/songs
 
 
 
+### Busca por título (contém o texto)
+GET {{baseUrl}}/songs?title=plano
+
+### Busca sem resultado → 200 com lista vazia
+GET {{baseUrl}}/songs?title=xyz
+
+
+
 ### Busca uma música pelo id
 GET {{baseUrl}}/songs/2
 

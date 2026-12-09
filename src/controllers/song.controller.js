@@ -1,9 +1,16 @@
 import db from "../models/index.js";
 
 const Song = db.songs;
+const Op = db.Sequelize.Op;
+
+
+
 
 export const findAll = (req, res) => {
-  Song.findAll()
+  const { title } = req.query;                                              
+  const condition = title ? { title: { [Op.like]: `%${title}%` } } : null;
+
+  Song.findAll({ where: condition })
     .then((data) => {
       res.status(200).json(data);
     })
@@ -13,7 +20,6 @@ export const findAll = (req, res) => {
       });
     });
 };
-
 
 
 
