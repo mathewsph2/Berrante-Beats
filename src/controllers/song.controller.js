@@ -28,19 +28,33 @@ export const findOne = (req, res) => {
 
 
 
+
+
 export const create = (req, res) => {
-  const { id, title, artists, albumId, favorite } = req.body;
+  if (!req.body.title) {
+    return res.status(400).json({
+      message: "O título é obrigatório."
+    });
+  }
 
-  songs.push({
-    id,
-    title,
-    artists,
-    albumId,
-    favorite
-  });
+  const song = {
+    title: req.body.title,
+    artists: req.body.artists,
+    albumId: req.body.albumId,
+    favorite: req.body.favorite
+  };
 
-  res.sendStatus(200);
+  Song.create(song)
+    .then((data) => {
+      res.status(200).json(data);
+    })
+    .catch((err) => {
+      res.status(500).json({
+        message: err.message || "Erro ao cadastrar a música."
+      });
+    });
 };
+
 
 
 
