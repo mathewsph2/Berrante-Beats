@@ -1,0 +1,114 @@
+@baseUrl = http://localhost:45678
+
+### Lista todas as músicas
+GET {{baseUrl}}/songs
+
+
+
+### Busca uma música pelo id
+GET {{baseUrl}}/songs/1
+
+### Id inexistente → 404
+GET {{baseUrl}}/songs/999
+
+### Id inválido → 400
+GET {{baseUrl}}/songs/abc
+
+
+
+
+### Cadastra uma música
+POST {{baseUrl}}/songs
+Content-Type: application/json
+
+{
+  "id": 4,
+  "title": "Música de teste",
+  "artists": ["Artista Teste"],
+  "albumId": null,
+  "favorite": false
+}
+
+
+
+### Remove uma música
+DELETE {{baseUrl}}/songs/1
+
+### Remove inexistente → 404
+DELETE {{baseUrl}}/songs/999
+
+### Id inválido → 400 (validateId)
+DELETE {{baseUrl}}/songs/abc
+
+
+
+
+### Atualiza só o favorito
+PUT {{baseUrl}}/songs/2
+Content-Type: application/json
+
+{
+  "favorite": true
+}
+
+### Tira a música do álbum (albumId null)
+PUT {{baseUrl}}/songs/2
+Content-Type: application/json
+
+{
+  "albumId": null
+}
+
+### Atualiza inexistente → 404
+PUT {{baseUrl}}/songs/999
+Content-Type: application/json
+
+{
+  "favorite": true
+}
+
+### Id inválido → 400
+PUT {{baseUrl}}/songs/abc
+Content-Type: application/json
+
+{
+  "favorite": true
+}
+
+
+
+### ===== ÁLBUNS =====
+
+### Lista todos os álbuns
+GET {{baseUrl}}/albums
+
+### Busca um álbum pelo id
+GET {{baseUrl}}/albums/1
+
+### Álbum inexistente → 404
+GET {{baseUrl}}/albums/999
+
+### Id inválido → 400
+GET {{baseUrl}}/albums/abc
+
+### Cadastra um álbum
+POST {{baseUrl}}/albums
+Content-Type: application/json
+
+{
+  "id": 3,
+  "name": "Álbum de teste",
+  "artists": ["Artista Teste"],
+  "year": 2024
+}
+
+### Atualiza só o ano
+PUT {{baseUrl}}/albums/1
+Content-Type: application/json
+
+{
+  "year": 2022
+}
+
+### Remove um álbum
+DELETE {{baseUrl}}/albums/2
