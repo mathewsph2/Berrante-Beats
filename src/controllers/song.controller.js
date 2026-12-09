@@ -88,29 +88,23 @@ export const remove = (req, res) => {
 
 export const update = (req, res) => {
   const { id } = req.params;
-  const song = songs.find((song) => song.id === id);
+  const { title, artists, albumId, favorite } = req.body;
 
-  if (!song) {
-    res.statusCode = 404;
-    res.json({ message: "Song not found" });
-  } else {
-    const { title, artists, albumId, favorite } = req.body;
+  Song.findByPk(id)
+    .then((song) => {
+      if (!song) {
+        return res.status(404).json({ message: "Song not found" });
+      }
 
-    if (title !== undefined) {
-      song.title = title;
-    }
-    if (artists !== undefined) {
-      song.artists = artists;
-    }
-    if (albumId !== undefined) {
-      song.albumId = albumId;
-    }
-    if (favorite !== undefined) {
-      song.favorite = favorite;
-    }
-
-    res.sendStatus(200);
-  }
+      return song
+        .update({ title, artists, albumId, favorite })
+        .then((data) => res.status(200).json(data));
+    })
+    .catch((err) => {
+      res.status(500).json({
+        message: "Erro ao atualizar a música com id=" + id
+      });
+    });
 };
 
 
