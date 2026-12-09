@@ -6,7 +6,7 @@ GET {{baseUrl}}/songs
 
 
 ### Busca uma música pelo id
-GET {{baseUrl}}/songs/1
+GET {{baseUrl}}/songs/2
 
 ### Id inexistente → 404
 GET {{baseUrl}}/songs/999
@@ -37,8 +37,8 @@ Content-Type: application/json
 }
 
 
-### Remove uma música
-DELETE {{baseUrl}}/songs/1
+### Remove uma música (crie uma antes com o POST e use o id retornado)
+DELETE {{baseUrl}}/songs/3
 
 ### Remove inexistente → 404
 DELETE {{baseUrl}}/songs/999
@@ -64,6 +64,17 @@ Content-Type: application/json
 {
   "albumId": null
 }
+
+
+### Tentativa de trocar o id → o id deve continuar o mesmo
+PUT {{baseUrl}}/songs/2
+Content-Type: application/json
+
+{
+  "id": 50,
+  "favorite": false
+}
+
 
 ### Atualiza inexistente → 404
 PUT {{baseUrl}}/songs/999
