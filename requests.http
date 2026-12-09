@@ -22,13 +22,19 @@ POST {{baseUrl}}/songs
 Content-Type: application/json
 
 {
-  "id": 4,
-  "title": "Música de teste",
-  "artists": ["Artista Teste"],
-  "albumId": null,
-  "favorite": false
+  "title": "Nosso Plano",
+  "artists": ["Tribo da Periferia", "Duckjay"],
+  "albumId": 1,
+  "favorite": true
 }
 
+### Sem título → 400
+POST {{baseUrl}}/songs
+Content-Type: application/json
+
+{
+  "artists": ["Artista Teste"]
+}
 
 
 ### Remove uma música
