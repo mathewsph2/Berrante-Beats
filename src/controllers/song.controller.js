@@ -1,8 +1,17 @@
-import songs from "../models/song.model.js";
+import db from "../models/index.js";
+
+const Song = db.songs;
 
 export const findAll = (req, res) => {
-  res.statusCode = 200;
-  res.json(songs);
+  Song.findAll()
+    .then((data) => {
+      res.status(200).json(data);
+    })
+    .catch((err) => {
+      res.status(500).json({
+        message: err.message || "Erro ao buscar as músicas."
+      });
+    });
 };
 
 
