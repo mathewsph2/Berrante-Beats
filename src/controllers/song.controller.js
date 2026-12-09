@@ -15,16 +15,27 @@ export const findAll = (req, res) => {
 };
 
 
+
+
+
 export const findOne = (req, res) => {
-  const song = songs.find((song) => song.id === req.params.id);
-  if (!song) {
-    res.statusCode = 404;
-    res.json({ message: "Song not found" });
-  } else {
-    res.statusCode = 200;
-    res.json(song);
-  }
+  const { id } = req.params;
+
+  Song.findByPk(id)
+    .then((data) => {
+      if (data) {
+        res.status(200).json(data);
+      } else {
+        res.status(404).json({ message: "Song not found" });
+      }
+    })
+    .catch((err) => {
+      res.status(500).json({
+        message: "Erro ao buscar a música com id=" + id
+      });
+    });
 };
+
 
 
 
