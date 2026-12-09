@@ -1,14 +1,20 @@
-const albums = [
-  {
-    id: 1,
-    name: "Descobertas de dezembro de 2026",
-    year: 2026
-  },
-  {
-    id: 2,
-    name: "HIPHOP",
-    year: 2026
-  }
-];
+export default (sequelize, DataTypes) => {
+  const Album = sequelize.define("album", {
+    name: {
+      type: DataTypes.STRING,
+      allowNull: false,
+      unique: true
+    },
+    artists: {
+      type: DataTypes.JSON,
+      allowNull: false,
+      defaultValue: []
+    },
+    year: {
+      type: DataTypes.INTEGER,
+      allowNull: true
+    }
+  });
 
-export default albums;
+  return Album;
+};
