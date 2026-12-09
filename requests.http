@@ -74,3 +74,41 @@ Content-Type: application/json
 {
   "favorite": true
 }
+
+
+
+### ===== ÁLBUNS =====
+
+### Lista todos os álbuns
+GET {{baseUrl}}/albums
+
+### Busca um álbum pelo id
+GET {{baseUrl}}/albums/1
+
+### Álbum inexistente → 404
+GET {{baseUrl}}/albums/999
+
+### Id inválido → 400
+GET {{baseUrl}}/albums/abc
+
+### Cadastra um álbum
+POST {{baseUrl}}/albums
+Content-Type: application/json
+
+{
+  "id": 3,
+  "name": "Álbum de teste",
+  "artists": ["Artista Teste"],
+  "year": 2024
+}
+
+### Atualiza só o ano
+PUT {{baseUrl}}/albums/1
+Content-Type: application/json
+
+{
+  "year": 2022
+}
+
+### Remove um álbum
+DELETE {{baseUrl}}/albums/2
