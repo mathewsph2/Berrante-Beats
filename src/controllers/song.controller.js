@@ -118,3 +118,19 @@ export const update = (req, res) => {
 };
 
 
+
+
+
+export const findAllFavorites = (req, res) => {
+  Song.findAll({ where: { favorite: true } })
+    .then((data) => {
+      res.status(200).json(data);
+    })
+    .catch((err) => {
+      res.status(500).json({
+        message: err.message || "Erro ao buscar as músicas favoritas."
+      });
+    });
+};
+
+

@@ -137,3 +137,8 @@ Content-Type: application/json
 
 ### Remove um álbum
 DELETE {{baseUrl}}/albums/2
+
+
+
+### Só as favoritas
+GET {{baseUrl}}/songs/favorites
