@@ -65,6 +65,11 @@ npm start
 A API sobe em `http://localhost:45678`.
 
 
+Os dados ficam em um banco SQLite em `db/berrante-beats.db`, criado automaticamente na primeira execução (o arquivo não vai para o git).
+
+Para usar outra porta: `PORT=3000 npm run dev`
+
+
 ---
 
 
