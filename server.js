@@ -16,6 +16,12 @@ db.sequelize.sync().then(() => {
   console.log("Banco de dados sincronizado.");
 });
 
+
+app.get("/", (req, res) => {
+  res.json({ message: "Bem-vindo à API do Berrante Beats." });
+});
+
+
 app.use("/songs", songRoutes);
 app.use("/albums", albumRoutes);
 
