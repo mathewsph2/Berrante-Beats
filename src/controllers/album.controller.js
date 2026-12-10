@@ -74,27 +74,33 @@ export const create = (req, res) => {
 
 export const update = (req, res) => {
   const { id } = req.params;
-  const album = albums.find((album) => album.id === id);
+  const { name, artists, year } = req.body;
 
-  if (!album) {
-    res.statusCode = 404;
-    res.json({ message: "Album not found" });
-  } else {
-    const { name, artists, year } = req.body;
+  Album.findByPk(id)
+    .then((album) => {
+      if (!album) {
+        return res.status(404).json({ message: "Album not found" });
+      }
 
-    if (name !== undefined) {
-      album.name = name;
-    }
-    if (artists !== undefined) {
-      album.artists = artists;
-    }
-    if (year !== undefined) {
-      album.year = year;
-    }
-
-    res.sendStatus(200);
-  }
+      return album
+        .update({ name, artists, year })
+        .then((data) => res.status(200).json(data));
+    })
+    .catch((err) => {
+      if (err.name === "SequelizeUniqueConstraintError") {
+        return res.status(409).json({
+          message: "Já existe um álbum com esse nome."
+        });
+      }
+      res.status(500).json({
+        message: "Erro ao atualizar o álbum com id=" + id
+      });
+    });
 };
+
+
+
+
 
 export const remove = (req, res) => {
   const { id } = req.params;
