@@ -1,5 +1,10 @@
 @baseUrl = http://localhost:45678
 
+
+### Rota raiz → confere se a API está no ar
+GET {{baseUrl}}/
+
+
 ### Lista todas as músicas
 GET {{baseUrl}}/songs
 
