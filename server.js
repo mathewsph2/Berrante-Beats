@@ -33,6 +33,11 @@ app.get("/", (req, res) => {
 app.use("/songs", songRoutes);
 app.use("/albums", albumRoutes);
 
-app.listen(45678, () => {
-  console.log(`Aplicação rodando na porta 45678`);
+
+
+
+const PORT = process.env.PORT || 45678;
+
+app.listen(PORT, () => {
+  console.log(`Aplicação rodando na porta ${PORT}`);
 });
