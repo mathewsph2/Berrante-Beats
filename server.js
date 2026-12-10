@@ -10,7 +10,15 @@ app.use(express.json());
 
 app.use(express.urlencoded({ extended: true }));
 
-app.use(cors());
+
+
+const corsOptions = {
+  origin: "http://localhost:8081"
+};
+
+app.use(cors(corsOptions));
+
+
 
 db.sequelize.sync().then(() => {
   console.log("Banco de dados sincronizado.");
