@@ -116,16 +116,37 @@ GET {{baseUrl}}/albums/999
 ### Id inválido → 400
 GET {{baseUrl}}/albums/abc
 
+
+
+
 ### Cadastra um álbum
 POST {{baseUrl}}/albums
 Content-Type: application/json
 
 {
-  "id": 3,
-  "name": "Álbum de teste",
-  "artists": ["Artista Teste"],
-  "year": 2024
+  "name": "Descobertas de dezembro de 2026",
+  "artists": ["Tribo da Periferia", "Duckjay"],
+  "year": 2026
 }
+
+### Nome repetido → 409
+POST {{baseUrl}}/albums
+Content-Type: application/json
+
+{
+  "name": "Descobertas de dezembro de 2026"
+}
+
+### Sem nome → 400
+POST {{baseUrl}}/albums
+Content-Type: application/json
+
+{
+  "year": 2026
+}
+
+
+
 
 ### Atualiza só o ano
 PUT {{baseUrl}}/albums/1

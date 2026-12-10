@@ -29,17 +29,38 @@ export const findOne = (req, res) => {
 };
 
 export const create = (req, res) => {
-  const { id, name, artists, year } = req.body;
+  if (!req.body.name) {
+    return res.status(400).json({
+      message: "O nome do álbum é obrigatório."
+    });
+  }
 
-  albums.push({
-    id,
-    name,
-    artists,
-    year
-  });
+  const album = {
+    name: req.body.name,
+    artists: req.body.artists,
+    year: req.body.year
+  };
 
-  res.sendStatus(200);
+
+
+  
+  Album.create(album)
+    .then((data) => {
+      res.status(200).json(data);
+    })
+    .catch((err) => {
+      if (err.name === "SequelizeUniqueConstraintError") {
+        return res.status(409).json({
+          message: "Já existe um álbum com esse nome."
+        });
+      }
+      res.status(500).json({
+        message: err.message || "Erro ao cadastrar o álbum."
+      });
+    });
 };
+
+
 
 export const update = (req, res) => {
   const { id } = req.params;
