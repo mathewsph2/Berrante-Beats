@@ -104,13 +104,18 @@ export const update = (req, res) => {
 
 export const remove = (req, res) => {
   const { id } = req.params;
-  const index = albums.findIndex((album) => album.id === id);
 
-  if (index === -1) {
-    res.statusCode = 404;
-    res.json({ message: "Album not found" });
-  } else {
-    albums.splice(index, 1);
-    res.sendStatus(200);
-  }
+  Album.destroy({ where: { id } })
+    .then((num) => {
+      if (num === 1) {
+        res.sendStatus(200);
+      } else {
+        res.status(404).json({ message: "Album not found" });
+      }
+    })
+    .catch((err) => {
+      res.status(500).json({
+        message: "Erro ao remover o álbum com id=" + id
+      });
+    });
 };
