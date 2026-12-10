@@ -18,15 +18,25 @@ export const findAll = (req, res) => {
 
 
 export const findOne = (req, res) => {
-  const album = albums.find((album) => album.id === req.params.id);
-  if (!album) {
-    res.statusCode = 404;
-    res.json({ message: "Album not found" });
-  } else {
-    res.statusCode = 200;
-    res.json(album);
-  }
+  const { id } = req.params;
+
+  Album.findByPk(id)
+    .then((data) => {
+      if (data) {
+        res.status(200).json(data);
+      } else {
+        res.status(404).json({ message: "Album not found" });
+      }
+    })
+    .catch((err) => {
+      res.status(500).json({
+        message: "Erro ao buscar o álbum com id=" + id
+      });
+    });
 };
+
+
+
 
 export const create = (req, res) => {
   if (!req.body.name) {
@@ -43,7 +53,7 @@ export const create = (req, res) => {
 
 
 
-  
+
   Album.create(album)
     .then((data) => {
       res.status(200).json(data);
