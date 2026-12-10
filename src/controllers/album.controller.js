@@ -1,9 +1,21 @@
-import albums from "../models/album.model.js";
+import db from "../models/index.js";
+
+const Album = db.albums;
+
 
 export const findAll = (req, res) => {
-  res.statusCode = 200;
-  res.json(albums);
+  Album.findAll()
+    .then((data) => {
+      res.status(200).json(data);
+    })
+    .catch((err) => {
+      res.status(500).json({
+        message: err.message || "Erro ao buscar os álbuns."
+      });
+    });
 };
+
+
 
 export const findOne = (req, res) => {
   const album = albums.find((album) => album.id === req.params.id);
